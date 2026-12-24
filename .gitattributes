@@ -1,0 +1,7 @@
+# 換行格式：.bat 一定要用 Windows 的換行才能執行
+* text=auto
+*.bat text eol=crlf
+*.txt text eol=crlf
+*.zip binary
+*.png binary
+*.jpg binary

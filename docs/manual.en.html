@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GK87 Pro manual</title>
+<style>body{font-family:"Microsoft JhengHei",sans-serif;max-width:900px;margin:24px auto;padding:0 16px;line-height:1.7;color:#222;background:#fafafa}h1{border-bottom:3px solid #e8b443}h2{margin-top:32px;color:#8a5f00}table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #ccc;padding:6px 8px;vertical-align:top}th{background:#f1e6cc;text-align:left}.note{background:#fff6dd;border-left:4px solid #e8b443;padding:8px 12px}</style></head><body>
+<h1>GK87 Pro manual</h1>
+<h2>Quick start</h2>
+<p>A driver made for the SKYLOONG GK87 Pro. Everything is explained on this page: jump to a section on the left or search at the top. &quot;Help&quot; at the top right of every page takes you to the matching section.</p>
+<p>1. Plug the keyboard directly into the computer with its USB cable (not through a USB hub) and set the side switch to wired / USB. Settings can&#x27;t be changed over wireless or Bluetooth; that is a limit of the keyboard itself. [website]</p>
+<p>2. Close the official GK6+ driver first: find its icon in the system tray at the bottom right, right-click it and choose Exit. Two programs talking to the keyboard at once get in each other&#x27;s way.</p>
+<p>3. The keyboard connects automatically (you can turn this off on the home page); if it doesn&#x27;t, press &quot;Connect&quot; at the top right. The model and firmware version are shown once connected. Without a keyboard you can explore with &quot;Simulated keyboard&quot;. The first time, run the &quot;Read-only test&quot; on the Diagnostics page; it only reads the version and model and changes nothing.</p>
+<p>4. On the Knobs page, tick where your knobs are and whether the screen is installed, so the picture matches your keyboard.</p>
+<p>5. Make changes on the Keys, Knobs and Lighting pages, then press &quot;Write to keyboard&quot;. Each layer is written separately. Your settings are backed up first, and the keyboard switches to that layer afterwards.</p>
+<p>6. Screen brightness, time and theme can be set from the keyboard (see &quot;Screen (color screen module)&quot;); to change images, take the screen off, connect it by cable and use the Screen page.</p>
+<p class="note">The keyboard can&#x27;t send its settings back to the computer (the official driver can&#x27;t read them either), so this program shows the settings saved on your computer. Before the first write you see the official defaults, which may differ from what is in your keyboard. If you changed keys with the official driver (such as setting an unused knob position to Delete), use Backup &amp; Import → &quot;Import from official driver&quot; before the first write, or fix those keys on the Keys page; otherwise the defaults will overwrite them.</p>
+<p>What you need: Python 3.7 or newer (from python.org or Anaconda). &quot;Install USB packages (optional).bat&quot; installs two optional packages: hidapi (a steadier USB connection) and Pillow (cropping, dimming and calendars for the screen). It works without them: USB uses the method built into Windows, and only original image files can be sent to the screen.</p>
+<p>Sources are marked like this: [printed manual] the GK104 Pro manual; [driver] data inside the official GK6+ driver; [website] the official site or reviews; [analysis] taking apart the official screen tool and screen firmware; [video] the official screen firmware update video; [guess] worked out from the above but not yet confirmed on real hardware.</p>
+<h2>Knob and screen positions</h2>
+<p>There are six knob positions: Esc, F11, F12, PrtSc, ScrLk and Pause. In the official driver&#x27;s data only these six have turn left, turn right and press settings on the GK87 Pro [driver]; the manual of the same series also says &quot;up to 6 optional knob modules&quot;. Knobs are sold separately. [printed manual]</p>
+<p>Install as many knobs as you have in any of these six positions. Replace a knob with a normal switch and keycap and the position is a normal key again. [website]</p>
+<p>The screen module sits where Ins, Home, PgUp, Del, End and PgDn are, and is interchangeable with those six keys. [printed manual] Taking it off gives you six normal keys, not more knob positions. Those spots have no knob settings; even if a knob fits, turning it most likely does nothing and at best pressing it counts as a normal key. [guess]</p>
+<p>Because the screen takes the place of Ins–PgDn, the official defaults set PrtSc / ScrLk / Pause (without a knob) on the Win and Mac layers to Page Up / Page Down / Print Screen, so you still have paging keys. [driver] The screen also takes away Delete; if you want it, set a position without a knob to Delete (Keys page → click the position → choose Delete → write to the keyboard).</p>
+<p>On the Knobs page, tick where knobs are really installed and whether you have the screen. Positions without a knob are drawn as normal keys with only the &quot;normal key installed&quot; setting. With the screen installed that area is drawn as &quot;Screen&quot;; click it to set what the six keys do when the screen is removed.</p>
+<p>The contacts between screen and keyboard most likely only carry power, plus the battery level, connection type, Caps Lock state and your key presses (needed for the screen&#x27;s menu and typing statistics). Data from the computer doesn&#x27;t reach the screen that way, so to change images you must take the screen off and connect it by cable. [guess, based on: the official keyboard driver has no command for the screen; the official video asks you to remove the screen and connect it; the screen&#x27;s firmware contains text about receiving data over a serial port]</p>
+<h2>What &quot;layers&quot; are</h2>
+<p>The keyboard stores several complete sets of key settings, called layers. Only one is in use at a time:</p>
+<table><tr><th>Layer</th><th>How to switch</th><th>What you can change</th></tr>
+<tr><td>Standard layer</td><td>Active at power-on; from the Win/Mac layer press Fn+6 / Fn+7 again to return here</td><td>Keys can&#x27;t be changed (fixed by the firmware). The effects cycled with Fn+- can</td></tr>
+<tr><td>Layer 1 (Win layer)</td><td>Fn+6 [driver] (the printed manual says hold for about 3 seconds)</td><td>All keys, Fn keys, macros and effects</td></tr>
+<tr><td>Layer 2 (Mac layer)</td><td>Fn+7</td><td>Same. By default F1–F12 are Mac functions such as brightness and Mission Control</td></tr>
+<tr><td>Layer 3</td><td>No default shortcut: put &quot;Switch to layer 3&quot; on a key, or switch on this program&#x27;s home page</td><td>Same; good for settings used only in games</td></tr>
+</table>
+<p>Each layer has normal keys and Fn keys: Fn keys are what each key does while Fn is held.</p>
+<p>Tap Fn and the indicator shows the connection type and layer: a white light means the Win or Mac layer; no white light means the standard layer (which doesn&#x27;t use the keys you wrote). [website]</p>
+<h2>Keys</h2>
+<p>Click a key in the keyboard picture; its current function and official default appear on the right. Choose a new function in one of the four tabs below:</p>
+<table><tr><th>Tab</th><th>Use</th></tr>
+<tr><td>Functions</td><td>Normal keys, common shortcuts (copy, screenshot, virtual desktops…), media, mouse, backlight, layers, disabled. Searchable</td></tr>
+<tr><td>Combo</td><td>Tick Ctrl / Shift / Alt / Win and choose the main key, for example Ctrl+C. If the selected key is already a combination, it is filled in for you</td></tr>
+<tr><td>Macro</td><td>Put a macro made on the Macro page on this key and choose how it runs</td></tr>
+<tr><td>Space hold</td><td>Only for space keys (the three parts of the split space bar): a tap is Space, holding acts as modifiers</td></tr>
+</table>
+<p>Switch between layers 1/2/3 and &quot;Normal / With Fn&quot; at the top. A gold frame means the key differs from the official default; gray &quot;fixed&quot; keys are Fn combinations built into the firmware; hover over a key for details.</p>
+<p>&quot;Restore this key&#x27;s default&quot; goes back to the official default; &quot;Use the original key&quot; makes the key send what is printed on it (F7 is then simply F7).</p>
+<p>Clicking a knob position lists its four settings: press, turn left, turn right, and with a normal key installed. Positions without a knob open directly as a normal key.</p>
+<p class="note">Changes only take effect after &quot;Write to keyboard&quot;, and each layer is written separately.</p>
+<h2>All Fn combinations</h2>
+<p>Gray keys marked &quot;fixed&quot; can&#x27;t be changed with Fn held; they are built into the firmware.</p>
+<table><tr><th>Press</th><th>Function</th><th>Source</th></tr>
+<tr><td>Fn + 6</td><td>Switch to the Win layer (layer 1) / press again for the standard layer</td><td>driver, printed manual</td></tr>
+<tr><td>Fn + 7</td><td>Switch to the Mac layer (layer 2) / press again for the standard layer</td><td>driver, printed manual</td></tr>
+<tr><td>Fn + 9</td><td>Backlight on/off</td><td>printed manual</td></tr>
+<tr><td>Fn + 0</td><td>Pause / resume effect</td><td>printed manual</td></tr>
+<tr><td>Fn + -</td><td>Cycles effect modes 1–5. The printed manual says &quot;effects can be changed with the driver&quot;; the official driver describes it as cycling the effects downloaded to the standard layer. Replace these five under Lighting → Standard layer</td><td>printed manual, driver</td></tr>
+<tr><td>Fn + =</td><td>Cycles effect modes 6–8 (built in, can&#x27;t be changed)</td><td>printed manual</td></tr>
+<tr><td>Fn + ↑ / ↓</td><td>Backlight brighter / dimmer</td><td>driver</td></tr>
+<tr><td>Fn + → / ←</td><td>Effect faster / slower</td><td>driver</td></tr>
+<tr><td>Fn + Win</td><td>Lock / unlock the Win key (avoids accidents while gaming)</td><td>printed manual</td></tr>
+<tr><td>Fn + left Ctrl</td><td>Sleep timer: F1–F10 flash afterwards; F1 = 5 minutes, F2 = 10 minutes … F9 = 45 minutes, F10 = never sleep</td><td>printed manual</td></tr>
+<tr><td>Fn + 1 / Fn + 2</td><td>Bluetooth device 1 / 2: hold to pair (red and blue flash under the key), tap to switch</td><td>printed manual</td></tr>
+<tr><td>Fn + 3</td><td>2.4G wireless: hold about 3 seconds to pair (red and green flash, searches for 20 seconds), tap to switch</td><td>printed manual</td></tr>
+<tr><td>Fn + 4</td><td>Battery: tap and the row from Z to ? lights up green, left to right for 10%–100%; hold to turn the battery display, charging light and low-battery warning on or off</td><td>printed manual</td></tr>
+<tr><td>Fn + Space</td><td>Quickly switches between wired and wireless while the cable is plugged in during wireless mode (nothing happens without the cable)</td><td>printed manual</td></tr>
+<tr><td>Fn + `</td><td>Screen: tap to switch between images and the clock view, hold to turn the screen on or off</td><td>printed manual</td></tr>
+<tr><td>Fn + Menu (hold 3 seconds)</td><td>Opens / closes the screen&#x27;s menu. Move with the arrow keys, Enter = OK, Backspace = back; it closes after 3 minutes without input. Typing is paused while the menu is open and the special keys light up red. The Menu key is between right Alt and right Ctrl</td><td>printed manual</td></tr>
+<tr><td>Fn + Esc + Q (all together)</td><td>Clears the written settings and returns to factory state (the official driver calls it &quot;clear presets&quot;)</td><td>driver</td></tr>
+<tr><td>Fn + Backspace</td><td>Delete (an official default for Fn; can be changed)</td><td>driver</td></tr>
+<tr><td>Fn + Pause</td><td>On the Win layer the default is Ctrl+Alt+A (QQ / WeChat screenshot). On the Mac layer Pause itself sends Ctrl+Shift+Cmd+4 (screenshot to clipboard) and Fn+Pause is Pause</td><td>driver</td></tr>
+</table>
+<p class="note">&quot;Printed manual&quot; means the GK104 Pro three-mode manual of the same series. The GK87 Pro shares its firmware family and driver data, but if a key behaves differently on yours, trust your keyboard.</p>
+<h2>Hidden official defaults</h2>
+<p>Found in the official driver&#x27;s default settings but not mentioned in the printed manual: [driver]</p>
+<table><tr><th>Position</th><th>Official default</th></tr>
+<tr><td>F7–F12 on the Win layer</td><td>Media keys right away: previous, play/pause, next, mute, volume down, volume up. Hold Fn for F7–F12</td></tr>
+<tr><td>PrtSc / ScrLk / Pause (without a knob)</td><td>Page Up / Page Down / Print Screen on the Win and Mac layers (screenshot to clipboard on Mac), because the screen covers Ins–PgDn. On layer 3 they are the original PrtSc / ScrLk / Pause</td></tr>
+<tr><td>Esc knob</td><td>Press = Esc; left = Ctrl+- (zoom out); right = Ctrl+= (zoom in). Cmd+- / Cmd+= on the Mac layer</td></tr>
+<tr><td>F11, F12 and Pause knobs</td><td>Press = mute; left = volume down; right = volume up</td></tr>
+<tr><td>PrtSc knob</td><td>Press = pause effect; left = slower; right = faster</td></tr>
+<tr><td>ScrLk knob</td><td>Press = backlight on/off; left = dimmer; right = brighter</td></tr>
+<tr><td>Esc knob on layer 3</td><td>Press, left and right are all Space (that is how the maker set it, most likely for games, possibly by mistake; you can change it)</td></tr>
+<tr><td>Mac layer</td><td>Left Alt and left Win are swapped the Mac way; F1/F2 are F14/F15 (Mac display brightness), F3 is Mission Control, F4 is Cmd+D, F5 is Cmd+Space (Spotlight), F6 is Ctrl+Shift+Space. The printed manual shows F4 as Launchpad, F5 as Siri and F6 as screenshot, which differs from the driver&#x27;s real defaults; trust the driver</td></tr>
+</table>
+<h2>Knobs</h2>
+<p>Each knob position has four settings: turned left, turned right, pressed, and &quot;with a normal key installed&quot; (used when you swap the knob for a switch). Turning simply presses a hidden key once, so any key function works: volume, zoom, switching tabs, macros.</p>
+<p>The Knobs page has common sets you can apply in one click: volume, zoom, tracks, browser tabs, virtual desktops, magnifier, backlight, effect speed, scrolling, arrows, undo/redo and Mac zoom.</p>
+<p>For where knobs fit and whether removing the screen allows more, see &quot;Knob and screen positions&quot;.</p>
+<h2>Split space bar</h2>
+<p>The GK87 Pro comes with a split space bar (left, middle and right parts), and each part can do something different. You can also use a normal long space bar. [website]</p>
+<p>Space keys have a special tap / hold function: a tap is Space, holding acts as Ctrl, Shift, Alt, Win or a combination. With the right part set to &quot;hold = Shift&quot;, for example, your thumb can press Shift instead of your little finger. Set it under Keys → &quot;Space hold&quot;.</p>
+<h2>Macro</h2>
+<p>A macro is a recorded series of actions (key down, key up, delay, left and right mouse buttons). It is stored in the keyboard, so it works on other computers and without this program.</p>
+<table><tr><th>Item</th><th>Limit</th></tr>
+<tr><td>Each macro</td><td>125 actions at most (512 bytes in the keyboard)</td></tr>
+<tr><td>Delay</td><td>0–65535 ms</td></tr>
+<tr><td>Where it can go</td><td>Any normal key or knob; not with Fn (official limitation)</td></tr>
+<tr><td>How it runs</td><td>Run N times per press / repeat while held / press to start and press again to stop</td></tr>
+</table>
+<p>How to use: create and record it on the Macro page → &quot;Save&quot; → click a key on the Keys page → choose the macro and run mode in the &quot;Macro&quot; tab → write to the keyboard. After editing a macro, write every layer that uses it again.</p>
+<p>While recording, only keys pressed inside this program&#x27;s window are captured. The system takes some keys first (such as Win and Print Screen); use &quot;Add manually&quot; for those. If one macro is on several keys, all of them use the run mode that was set first (a rule of the official format).</p>
+<h2>Lighting</h2>
+<p>The official driver offers two lighting settings for the GK87 Pro:</p>
+<p>1. The effects of the standard layer: the ones cycled with Fn+- (modes 1–5) can be replaced with any effect in the list. [driver][printed manual]</p>
+<p>2. Key-triggered effects on layers 1–3: played once when a certain key is pressed. [driver]</p>
+<p>This program also offers an effect for the whole layer (from the library or custom static colors), marked experimental. The official driver turns this option off for the GK87 Pro (its data says unsupported), but the written format is the same as the official one, and the official defaults always write an effect anyway, so it does no harm. More likely the keyboard shows nothing, or you need Fn+- to see it. [guess]</p>
+<p>The built-in effects were made for this program; they are not the maker&#x27;s original effects. To use the originals, import them under Backup &amp; Import. Positions with a knob or the screen have no key light.</p>
+<p class="note">If the lights look unchanged or dark after writing, press Fn+- a few times to cycle the effect modes, or toggle the backlight with Fn+9.</p>
+<p>The effect preview follows the official driver&#x27;s playback rules; speed and colors differ slightly from the real keyboard.</p>
+<h2>Screen (color screen module)</h2>
+<p>The screen is a small computer of its own with a chip (Beken BK3288), clock, flash memory and USB connection (the 2.0&quot; 320×240 model is VID 1EA7, PID 005B; the 1.7&quot; 160×128 model is PID 005A). Its firmware is encrypted and uses the LVGL graphics library. [analysis]</p>
+<p>What you can do from the keyboard without removing the screen:</p>
+<table><tr><th>Press</th><th>Function</th></tr>
+<tr><td>Tap Fn + `</td><td>Switch between the images and the clock view [printed manual]</td></tr>
+<tr><td>Hold Fn + `</td><td>Turn the screen on / off [printed manual]</td></tr>
+<tr><td>Hold Fn + Menu for 3 seconds</td><td>Open / close the screen&#x27;s menu; ↑↓←→ to move, Enter = OK, Backspace = back [printed manual]</td></tr>
+</table>
+<p>What&#x27;s in the screen&#x27;s menu (worked out from English text in firmware 1.8; go by what your screen shows): [analysis][guess]</p>
+<table><tr><th>Menu item</th><th>Use</th></tr>
+<tr><td>Date&amp;Time</td><td>Date and time; 12H/24H Format chooses the 12- or 24-hour clock</td></tr>
+<tr><td>BackBright</td><td>Backlight brightness (Bright): if the screen is too bright, lower it here; this is the real brightness</td></tr>
+<tr><td>Theme&amp;Style</td><td>Theme: default, Hero of Sparta, Fox; play interval: time between images</td></tr>
+<tr><td>Language</td><td>System language; English is available</td></tr>
+<tr><td>Reset</td><td>Resets the screen&#x27;s settings (asks &quot;sure&quot; once more)</td></tr>
+<tr><td>Typing speed view</td><td>APS (actions per second), APM (per minute), KEY N (total key presses), SPEED, TIME, APS Curve</td></tr>
+</table>
+<p>Clock and calendar (like a smart band): the clock view is drawn by the screen&#x27;s firmware and shows time, date, battery and connection; changing the theme changes its style. The screen has only two views, images (all stored images in turn) and clock, so a third page can&#x27;t be added. On the Screen page you can turn a month into a dark image and send it with &quot;Calendar only&quot; (erasing the other images first); Fn+` then switches between clock and calendar, and the calendar stays on.</p>
+<p>The colors, font and layout of the clock view are drawn by the screen&#x27;s own firmware and can&#x27;t be changed by this program. You can only choose one of the three themes (default, Hero of Sparta, Fox) under Theme&amp;Style or lower the backlight with BackBright. Changing the colors would mean modifying the firmware and flashing it: it has no color setting, so machine code would have to be edited without a device to try it on, a failure could stop the screen from starting, and no way to recover it is known. This program therefore doesn&#x27;t do it. [analysis][guess]</p>
+<p>The calendar card can include the Chinese lunar calendar and traditional festivals (tick &quot;Show Chinese lunar dates and festivals&quot;): a small line under each date, always in Chinese. Lunar data covers 1979–2056 and was checked day by day between two independent sources and against astronomical calculation (new moon in the 120°E time zone). Public holidays change every year and are not marked.</p>
+<p>Keep it dim: 1. screen menu → BackBright lowers the backlight (most effective); 2. lower &quot;Image brightness&quot; when sending images or the calendar, because dark images give off less light; 3. the calendar card already has a black background.</p>
+<p>What needs the cable (Screen page): take the screen off the keyboard, connect it to the computer with its own cable and press &quot;Find and connect screen&quot;. You can sync the time from the computer, choose the 12- or 24-hour clock, switch views, send images or GIFs (cropped to the screen&#x27;s size, dimmed, GIF speed adjusted), send the calendar card and erase all images. The time is synced automatically when connecting (the official tool does this too; you can turn it off).</p>
+<p>Every image you send is added to the ones already there and the image view plays them in turn: a GIF plays once, a still image stays for the menu&#x27;s &quot;play interval&quot; (tested: a calendar next to an older GIF stayed for only about a second). To keep one image on, use &quot;This image only&quot; or &quot;Calendar only&quot;.</p>
+<p>If the time is wrong: unplugging the cable in wired mode also cuts the screen&#x27;s power, so the time may need setting again, either in the screen&#x27;s menu under Date&amp;Time or by syncing over the cable. [guess]</p>
+<table><tr><th>Item</th><th>Description</th></tr>
+<tr><td>What the official tool can do</td><td>Read the version, switch views, 12/24-hour clock (also syncs the time), format (delete all images), send one image file [analysis]</td></tr>
+<tr><td>A hidden entry in the official tool</td><td>Click the SKYLOONG logo at the top left of the tool to open the firmware update window [video]</td></tr>
+<tr><td>Weak points of the official tool</td><td>It doesn&#x27;t resize images (the original file is sent as it is; its bundled &quot;320x240.gif&quot; is really 320×179); files are limited to about 14 MB; GIF speed and looping must be prepared beforehand [analysis]</td></tr>
+<tr><td>Image formats</td><td>JPG must be baseline; progressive JPGs may not show. GIFs are ordinary GIF89a. Files converted by this program meet both</td></tr>
+</table>
+<p>Can it run your own programs? No. The screen&#x27;s USB commands are only: read version, switch view, 12/24-hour clock and time, erase, send an image file, update firmware. There is no &quot;run a program&quot; or live display command. [analysis]</p>
+<p>Weather, appointments, to-do lists or CPU temperature can only be sent as a still image and won&#x27;t update by themselves. Sending a new one every few seconds to fake a live display would keep rewriting the screen&#x27;s flash memory and could wear it out in weeks or months, so it isn&#x27;t recommended. [guess]</p>
+<p class="note">This program doesn&#x27;t offer screen firmware updates (a mistake could stop the screen from starting). Don&#x27;t update if nothing is wrong. If you must, use the official tool; its video says: take the screen off and connect it first; when the update is done a message appears and the screen restarts; don&#x27;t unplug it until the restart is complete, which takes a bit over a minute, and the tool shows it as connected. [video]</p>
+<h2>Keyboard test</h2>
+<p>The Keyboard test page checks that every key responds and doesn&#x27;t double-press (inspired by zFrontier&#x27;s online keyboard tester). Open the page and press keys: held keys turn gold, tested keys green, suspected double presses red. The keyboard doesn&#x27;t need to be connected and nothing is written.</p>
+<table><tr><th>On screen</th><th>Meaning</th></tr>
+<tr><td>Tested N/M</td><td>How many of the testable items have been pressed. Turn left, turn right and press count separately for each knob</td></tr>
+<tr><td>Held now / max at once</td><td>How many keys are held together. Use it to check whether keys get lost when many are pressed (hold several and see if the number goes up)</td></tr>
+<tr><td>Presses per minute</td><td>Presses in the last 60 seconds</td></tr>
+<tr><td>Double press?</td><td>Two presses of one key came closer together than the limit (50 ms by default, adjustable from 10 to 100). If one press shows up twice, the usual causes are an oxidized switch, a bad contact or a switch not fully seated. Automatic repeat while holding a key doesn&#x27;t count</td></tr>
+<tr><td>Interval of one key</td><td>&quot;Last key&quot; on the right lists the latest times between presses of that key and the shortest one. Windows&#x27; key clock ticks about every 16 ms, so intervals can be off by that much</td></tr>
+<tr><td>Can&#x27;t be tested here (gray)</td><td>The keyboard handles this function itself (backlight, layers) and the computer receives nothing; press it and watch the keyboard</td></tr>
+</table>
+<p>Why choose a layer: the computer receives a key&#x27;s function, not which key it was. F11 on the Win layer, for example, sends &quot;volume down&quot; by default, so that layer&#x27;s settings are needed to find the key. Choose the layer the keyboard is on (shown at the top while connected). On the standard layer, keys are matched to what is printed on them. If you changed keys with the official driver and didn&#x27;t import them, matching may be off; unmatched keys are listed as &quot;Received but not matched&quot;.</p>
+<p>Fn itself sends nothing to the computer. Hold Fn and press another key (such as F7–F12 on the Win layer); if the Fn function arrives, Fn works.</p>
+<p>When several keys send the same thing (all three parts of the split space bar send Space; F11 and a knob turned left both send volume down), the computer can&#x27;t tell them apart, so all are marked as tested; hovering over the key tells you. Test on another layer to tell them apart (on layer 3, F11 is F11).</p>
+<p>On Windows, keys are received at system level, so Win, Menu, Print Screen and media keys such as volume and play (turning knobs) can all be tested, which browser-based testers can&#x27;t do. With &quot;Block keys&quot; ticked, Win won&#x27;t open Start, knobs won&#x27;t change the volume, and Alt+F4 and Alt+Tab are blocked too (use the mouse to switch windows).</p>
+<p class="note">Privacy: keys are only received while this page is showing and this program is in front. In other windows, or on other pages, nothing passes through it. Keys are only shown on screen; they are never saved or logged.</p>
+<h2>Backup &amp; Import</h2>
+<table><tr><th>Function</th><th>Description</th></tr>
+<tr><td>Automatic backup</td><td>Made before every write, reset, import and restore; the latest 60 are kept and can be restored on the Backup &amp; Import page</td></tr>
+<tr><td>Export all settings</td><td>Saves the three layers, the standard layer&#x27;s effects and the macros they use in one file, to import on another computer</td></tr>
+<tr><td>Import from official driver</td><td>Reads what GK6+ saved on this computer (%APPDATA%\GK6XPlus-CMS): keys, macros and custom effects</td></tr>
+<tr><td>Import original effects only</td><td>Reads the original effects from the official driver on your computer without touching keys or macros (see below)</td></tr>
+<tr><td>Import effect files (.le)</td><td>Adds single effect files to &quot;My imported effects&quot;, for example ones exported by the official driver or shared by others</td></tr>
+<tr><td>User data folder</td><td>This program keeps its settings in the folder &quot;使用者資料&quot; inside the program folder; if that can&#x27;t be written, %APPDATA%\GK87Pro驅動 is used instead</td></tr>
+</table>
+<p>How to bring over the original effects: they are not included in this program, but you can import them from the official GK6+ driver on your own computer.</p>
+<p>1. Install the official GK6+ driver, open it once, connect the keyboard, then exit it completely (right-click the tray icon → Exit). Skip this if it is already installed.</p>
+<p>2. In this program, open Backup &amp; Import and press &quot;Import original effects only&quot;.</p>
+<p>3. If they aren&#x27;t found automatically, you are asked for a file: the official driver&#x27;s install folder → resources → app.asar. Not sure where that is? Right-click the GK6+ shortcut on the desktop → &quot;Open file location&quot;.</p>
+<p>4. On the Lighting page, &quot;My imported effects&quot; at the top of the list holds the originals. Choose one, then press &quot;Write to keyboard&quot;.</p>
+<p class="note">After importing or restoring, press &quot;Write to keyboard&quot; to apply the changes.</p>
+<h2>Diagnostics and FAQ</h2>
+<table><tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>Keyboard not found</td><td>Check that it is in wired mode, plugged directly into the computer, and that the official driver is closed; unplug it and plug it back in. The Diagnostics page shows which interfaces the computer sees</td></tr>
+<tr><td>Connection fails or keeps timing out</td><td>The official GK6+ is usually still running in the background (right-click its tray icon and exit). You can also try another USB access method on the Diagnostics page</td></tr>
+<tr><td>Write succeeded but the keys didn&#x27;t change</td><td>Make sure the keyboard is on the layer you wrote (this program switches to it after writing; Fn+6 / Fn+7 work too). The standard layer never uses written keys</td></tr>
+<tr><td>You want to stop an image upload</td><td>Press &quot;Cancel upload&quot; at the bottom right. A half-sent image may be incomplete; if the screen looks wrong, press &quot;Erase all images&quot;</td></tr>
+<tr><td>Auto-connect doesn&#x27;t connect</td><td>It tries three times. Press &quot;Connect&quot; to see the reason, usually that the official GK6+ is still open; then press &quot;Connect&quot; again or replug the cable</td></tr>
+<tr><td>After importing, some effects are &quot;not on this computer&quot;</td><td>Your settings use original effects whose files aren&#x27;t on this computer, so built-in ones are used for now. Pick one on the Lighting page; your keys are not affected</td></tr>
+<tr><td>The home page says &quot;Last write incomplete&quot;</td><td>A write failed, the cable was unplugged or the program was closed, so that layer may be half written. Press &quot;Write&quot; again</td></tr>
+<tr><td>A settings file is reported as damaged</td><td>The damaged file is kept under a new name (ending in &quot;壞掉&quot;) and defaults are used; restore the latest backup under Backup &amp; Import</td></tr>
+<tr><td>All lights are off</td><td>Press Fn+- a few times to cycle the effect modes, Fn+9 to turn on the backlight, or Fn+↑ to brighten it</td></tr>
+<tr><td>Some Fn keys can&#x27;t be changed</td><td>They are fixed by the firmware (see &quot;All Fn combinations&quot;)</td></tr>
+<tr><td>You want to undo everything</td><td>Press &quot;Restore defaults&quot; on that page and write again, or restore an earlier backup under Backup &amp; Import; as a last resort, clear the keyboard with Fn+Esc+Q</td></tr>
+<tr><td>You want to keep your settings from the official driver</td><td>Backup &amp; Import → &quot;Import from official driver&quot; reads the settings and macros GK6+ saved on this computer</td></tr>
+<tr><td>No screen found</td><td>Take the screen off the keyboard and connect it with its own cable; close the official screen tool first</td></tr>
+<tr><td>The screen is too bright</td><td>Screen menu (Fn + Menu for 3 seconds) → BackBright; lower &quot;Image brightness&quot; when sending images</td></tr>
+<tr><td>The screen shows the wrong time</td><td>Screen menu → Date&amp;Time; or connect it and press &quot;Sync time&quot; on the Screen page</td></tr>
+<tr><td>An image was sent but doesn&#x27;t show</td><td>Press Fn+` to switch to the image view. Progressive JPGs may not show; convert them with this program and send again</td></tr>
+<tr><td>The calendar disappears quickly and alternates with old images</td><td>Other images are still on the screen. Use &quot;Calendar only&quot; (erases first) so only the calendar remains</td></tr>
+<tr><td>Sending fails with &quot;Write failed&quot; after erasing</td><td>The screen restarts by itself after erasing (USB disconnects and returns); older versions didn&#x27;t wait for it. The program now reconnects and sends automatically. If it still fails, replug the screen&#x27;s cable, reconnect and press &quot;Add to slideshow&quot;</td></tr>
+<tr><td>The clock view is too bright, or you want other colors</td><td>Its colors can&#x27;t be changed; choose a theme under Theme&amp;Style or lower the backlight with BackBright</td></tr>
+<tr><td>The official GK6+ won&#x27;t open</td><td>If resources\app.asar in its folder is 0 bytes, that copy is broken; run the official installer again</td></tr>
+<tr><td>The window is too small or crowded</td><td>The program follows the Windows display scale; enlarge or maximize the window</td></tr>
+<tr><td>The program shows an error</td><td>Errors are listed on the Diagnostics page and saved in 錯誤記錄.txt in the user data folder; &quot;Debug mode (shows errors).bat&quot; shows full messages</td></tr>
+</table>
+<p>The Diagnostics page lets you choose the USB access method (hidapi package or built into Windows), list the SKYLOONG devices the computer sees, run the read-only test and save the communication log.</p>
+<h2>Reliability</h2>
+<p>The data written to the keyboard follows the official format exactly: the official driver&#x27;s own code was used to produce reference results, and 263 different configurations (including all 183 official effects) were compared byte by byte. All were identical.</p>
+<p>The keyboard only receives commands the official driver also sends; the screen only receives commands the official screen tool also sends (version, view, time, erase, images). Commands that flash keyboard firmware, change the device number or update the screen&#x27;s firmware are blocked in the program and never sent.</p>
+<p>When something is wrong (macro too long, effects too large, file missing), the official driver crashes or silently writes less. This program checks first and tells you what the problem is.</p>
+<p>The keyboard part was compared byte by byte and has been used to write to a real GK87 Pro (firmware ID 0x80222510). The screen part follows the logic of the official tool; sending images and erasing were confirmed on real hardware (the screen restarts after erasing, and the program reconnects by itself). Keyboards with the other two firmware IDs haven&#x27;t been tested. For first use, run the read-only test and send a small image to the screen.</p>
+<p>Not included: the official &quot;driver layer&quot; (online mode, which needs software running all the time to launch programs or link lighting) and screen firmware updates.</p>
+</body></html>
